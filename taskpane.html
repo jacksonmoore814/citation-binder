@@ -1,0 +1,541 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Citation binder</title><script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script></head><body>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#010133;--mute:#525a72;--line:#d3d9e6;--soft:#f2f2f2;--acc:#002676;--gold:#fdb515;--side:#002676;--warn:#7a4a00;--on:#fff}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1024;--ink:#eef2fb;--mute:#aab4cf;--line:#343e60;--soft:#161d38;--acc:#fdb515;--gold:#fdb515;--side:#002676;--warn:#ffe88d;--on:#010133}}
+
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 14px}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+button.lnk{border:0;background:none;padding:8px;color:var(--mute)}button.lnk:hover{color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:9px 11px;font-size:16px}
+label{display:block;font-size:14px;font-weight:500}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#fff;padding:22px 14px;padding-left:max(14px,env(safe-area-inset-left,0px))}
+aside h1{font-size:20px;line-height:1.2;margin:0 8px 18px;font-weight:700}
+aside :focus-visible{outline-color:var(--gold)}
+.fold{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;color:#fff;margin-bottom:2px;overflow-wrap:anywhere}
+.fold[aria-current=true]{background:var(--gold);color:#010133;font-weight:600}.fold:not([aria-current=true]):hover{background:#ffffff22}
+#newf{display:flex;gap:6px;margin-top:12px}#newf input{background:#ffffff1c;border-color:#ffffff66;color:#fff}#newf input::placeholder{color:#ffffffcc}#newf button{background:none;border-color:#ffffff66;color:#fff}
+main{padding-block:22px 80px;padding-left:max(3vw,16px);padding-right:max(3vw,16px,env(safe-area-inset-right,0px));max-width:1180px;width:100%}
+.head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+#title{font-size:30px;font-weight:700;border-color:transparent;padding:4px 6px;margin-left:-6px;flex:1 1 280px;width:auto;line-height:1.1}#title:hover{border-color:var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin:8px 0 20px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-weight:600;color:var(--mute)}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:8px 13px}.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(210px,5fr) minmax(0,9fr);gap:28px}
+.item{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 10px;font-family:"Source Serif 4",Georgia,serif;overflow-wrap:anywhere;background:none}
+.item small{display:block;font:13px "Libre Franklin",sans-serif;color:var(--mute)}.item[aria-current=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--acc);border-radius:6px}
+.out{font:23px/1.45 "Source Serif 4",Georgia,serif;background:var(--soft);border-radius:8px;padding:22px;margin:16px 0 12px;overflow-wrap:anywhere;user-select:all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.warn{color:var(--warn);font-size:14px;margin:10px 0;padding-left:20px}.log{color:var(--mute);font-size:14px;padding-left:20px}
+.mute{color:var(--mute);font-size:14px}
+.note{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px}.note>b{font-size:20px;color:var(--acc)}
+.note .txt{font:18px/1.45 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere;margin:0 0 6px}
+.cite{display:grid;grid-template-columns:1.1fr 2fr .9fr 1.7fr 1.2fr 44px;gap:8px;margin:8px 0;align-items:end}.cite label{font-size:13px}
+.empty{max-width:560px;padding:7vh 0}.empty h2{font-size:32px;line-height:1.1;margin:0 0 10px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 24px));max-height:90vh;padding:22px;overflow:auto}dialog::backdrop{background:#0008}dialog h2{margin:0 0 12px;font-size:24px}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 16px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}#toast button{background:none;color:inherit;border-color:currentColor;min-height:36px}
+#stat{font-size:13px;margin:16px 8px 0;color:#ffffffd9}#inst,#exp,#imp{margin:12px 0 0;width:100%;background:none;color:#fff;border-color:#ffffff66}
+.cite .o2{grid-column:span 2}
+@media(max-width:900px){.cite .o2{grid-column:span 1}.cite{grid-template-columns:1fr 1fr}.cite label:nth-of-type(2){grid-column:1/-1;order:-1}}
+@media(max-width:760px){.app{display:block}aside{padding-bottom:14px;padding-right:14px}#folders{display:flex;overflow-x:auto;gap:4px}.fold{width:auto;flex:none;max-width:240px}.split{grid-template-columns:minmax(0,1fr)}.out{font-size:19px;padding:16px}}
+[hidden]{display:none!important}body{margin:0}aside{padding-top:14px}aside h1{margin-bottom:10px}#aside2{display:flex;gap:8px}.seg button,.row button{padding:8px 11px}#title{font-size:22px}.out{font-size:18px}#list{max-height:200px;overflow:auto}.tabs{display:none}.bar{padding-bottom:10px;margin-bottom:14px}main{padding-top:12px}.split{gap:16px}.split section{display:flex;flex-direction:column}#forms{order:1}.split section>.grid{order:2;margin-top:12px!important;grid-template-columns:repeat(2,minmax(0,1fr))}#out{order:3}.split section>.row{order:4}#info{order:5}.split section>label{order:6}
+</style>
+<div class="app">
+<aside><h1>Citation binder</h1><nav id="folders" aria-label="Assignments"></nav>
+<form id="newf"><input id="fname" aria-label="New assignment name" placeholder="New assignment"><button>Add</button></form>
+<button id="imp">Bring in sources</button><button id="inst" hidden>Install as Mac app</button><p id="stat" role="status">Loading your assignments…</p></aside>
+<main id="main"></main></div>
+<dialog id="dlg" aria-labelledby="dh"><form id="sf"><h2 id="dh">Add source</h2>
+<label id="pl">Paste a citation (optional)<textarea id="paste" rows="2" placeholder="TransUnion LLC v. Ramirez, 594 U.S. 413, 425 (2021)"></textarea></label><p id="pm" class="mute" role="status"></p>
+<label>Type<select id="type"></select></label><div id="fields" class="grid" style="margin-top:12px"></div>
+<div class="out" id="prev" style="font-size:18px;padding:14px"></div><datalist id="courts"></datalist>
+<div class="row"><button class="pri">Save source</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<dialog id="idlg" aria-labelledby="ih"><form id="if"><h2 id="ih">Bring in sources</h2><p>In the binder in Claude, click <b>Copy sources for Word</b>. Then paste here.</p><label>Copied sources<textarea id="itext" rows="5"></textarea></label><p id="im" class="warn" style="padding:0" role="status"></p><div class="row"><button class="pri">Bring in</button><button type="button" id="icancel">Cancel</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const BB=(()=>{
+// Private-use marks carry typeface through plain strings: italics and small caps.
+const I=s=>s?'\uE000'+s+'\uE001':'',SC=s=>s?'\uE002'+s+'\uE003':'',NB='\u00a0';
+const plain=s=>s.replace(/[\uE000-\uE003]/g,'');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const html=s=>esc(s).replace(/\uE000/g,'<i>').replace(/\uE001/g,'</i>').replace(/\uE002/g,'<span style="font-variant:small-caps">').replace(/\uE003/g,'</span>');
+const clean=s=>String(s??'').replace(/[\uE000-\uE003]/g,'').replace(/\s+/g,' ').trim().replace(/(^|[\s(\[])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s(\[“])'/g,'$1‘').replace(/'/g,'’');
+
+const T6={Academy:'Acad.',Academic:'Acad.',Administration:'Admin.',Administrative:'Admin.',Administrator:'Adm’r',Advertising:'Advert.',Agriculture:'Agric.',Agricultural:'Agric.',Alternative:'Alt.',America:'Am.',American:'Am.',Ancestry:'Anc.',Associate:'Assoc.',Association:'Ass’n',Atlantic:'Atl.',Attorney:'Att’y',Authority:'Auth.',Automobile:'Auto.',Automotive:'Auto.',Avenue:'Ave.',Bankruptcy:'Bankr.',Board:'Bd.',Broadcasting:'Broad.',Brotherhood:'Bhd.',Brothers:'Bros.',Building:'Bldg.',Business:'Bus.',Casualty:'Cas.',Center:'Ctr.',Central:'Cent.',Chemical:'Chem.',Children:'Child.',Civil:'Civ.',Coalition:'Coal.',College:'Coll.',Commission:'Comm’n',Commissioner:'Comm’r',Committee:'Comm.',Communication:'Commc’n',Community:'Cmty.',Company:'Co.',Compensation:'Comp.',Computer:'Comput.',Condominium:'Condo.',Conference:'Conf.',Congress:'Cong.',Congressional:'Cong.',Consolidated:'Consol.',Constitution:'Const.',Constitutional:'Const.',Construction:'Constr.',Consumer:'Consumer',Continental:'Cont’l',Cooperative:'Coop.',Corporation:'Corp.',Correction:'Corr.',Correctional:'Corr.',Council:'Council',County:'Cnty.',Court:'Ct.',Criminal:'Crim.',Defense:'Def.',Defender:'Def.',Department:'Dep’t',Detention:'Det.',Development:'Dev.',Director:'Dir.',Discount:'Disc.',Distributor:'Distrib.',Distributing:'Distrib.',District:'Dist.',Division:'Div.',East:'E.',Eastern:'E.',Economic:'Econ.',Economics:'Econ.',Education:'Educ.',Educational:'Educ.',Electric:'Elec.',Electrical:'Elec.',Electricity:'Elec.',Electronic:'Elec.',Employee:'Emp.',Employer:'Emp.',Employment:'Emp.',Energy:'Energy',Engineer:'Eng’r',Engineering:'Eng’g',Enterprise:'Enter.',Entertainment:'Ent.',Environment:'Env’t',Environmental:'Env’t',Equality:'Equal.',Equipment:'Equip.',Exchange:'Exch.',Executive:'Exec.',Executor:'Ex’r',Export:'Exp.',Federal:'Fed.',Federation:'Fed’n',Fidelity:'Fid.',Finance:'Fin.',Financial:'Fin.',Financing:'Fin.',Foundation:'Found.',General:'Gen.',Government:'Gov’t',Group:'Grp.',Guaranty:'Guar.',Hospital:'Hosp.',Housing:'Hous.',Human:'Hum.',Import:'Imp.',Incorporated:'Inc.',Indemnity:'Indem.',Independent:'Indep.',Industry:'Indus.',Industries:'Indus.',Industrial:'Indus.',Information:'Info.',Institute:'Inst.',Institution:'Inst.',Insurance:'Ins.',International:'Int’l',Investment:'Inv.',Investor:'Inv.',Journal:'J.',Justice:'Just.',Juvenile:'Juv.',Laboratory:'Lab’y',Labor:'Lab.',Liability:'Liab.',Limited:'Ltd.',Litigation:'Litig.',Local:'Loc.',Machine:'Mach.',Machinery:'Mach.',Maintenance:'Maint.',Management:'Mgmt.',Manufacturer:'Mfr.',Manufacturing:'Mfg.',Maritime:'Mar.',Market:'Mkt.',Marketing:'Mktg.',Mechanical:'Mech.',Medical:'Med.',Medicine:'Med.',Memorial:'Mem’l',Merchant:'Merch.',Metropolitan:'Metro.',Military:'Mil.',Mortgage:'Mortg.',Municipal:'Mun.',Mutual:'Mut.',National:'Nat’l',Natural:'Nat.',North:'N.',Northern:'N.',Northeast:'Ne.',Northeastern:'Ne.',Northwest:'Nw.',Northwestern:'Nw.',Number:'No.',Office:'Off.',Official:'Off.',Opportunity:'Opportunity',Organization:'Org.',Pacific:'Pac.',Partnership:'P’ship',Personal:'Pers.',Personnel:'Pers.',Pharmaceutical:'Pharm.',Police:'Police',Policy:'Pol’y',Political:'Pol.',Preservation:'Pres.',Privacy:'Priv.',Private:'Priv.',Probation:'Prob.',Product:'Prod.',Production:'Prod.',Professional:'Pro.',Program:'Program',Property:'Prop.',Protection:'Prot.',Public:'Pub.',Publication:'Publ’n',Publishing:'Publ’g',Railroad:'R.R.',Railway:'Ry.',Refining:'Refin.',Regional:'Reg’l',Regulation:'Regul.',Regulatory:'Regul.',Rehabilitation:'Rehab.',Reproductive:'Reprod.',Research:'Rsch.',Resource:'Res.',Resources:'Res.',Responsibility:'Resp.',Restaurant:'Rest.',Retirement:'Ret.',River:'River',Road:'Rd.',Safety:'Safety',Savings:'Sav.',School:'Sch.',Schools:'Schs.',Science:'Sci.',Scientific:'Sci.',Secretary:'Sec’y',Security:'Sec.',Securities:'Sec.',Service:'Serv.',Shareholder:'S’holder',Social:'Soc.',Society:'Soc’y',Solution:'Sol.',South:'S.',Southern:'S.',Southeast:'Se.',Southeastern:'Se.',Southwest:'Sw.',Southwestern:'Sw.',Steamship:'S.S.',Street:'St.',Subcommittee:'Subcomm.',Surety:'Sur.',System:'Sys.',Systems:'Sys.',Technology:'Tech.',Technologies:'Techs.',Telecommunication:'Telecomm.',Telephone:'Tel.',Telegraph:'Tel.',Temporary:'Temp.',Township:'Twp.',Transcontinental:'Transcon.',Transport:'Transp.',Transportation:'Transp.',Trustee:'Tr.',Turnpike:'Tpk.',Uniform:'Unif.',University:'Univ.',Utility:'Util.',Utilities:'Utils.',Village:'Vill.',West:'W.',Western:'W.'};
+for(const k in T6)if(T6[k]===k)delete T6[k];
+const ST={Alabama:'Ala.',Arizona:'Ariz.',Arkansas:'Ark.',California:'Cal.',Colorado:'Colo.',Connecticut:'Conn.',Delaware:'Del.',Florida:'Fla.',Georgia:'Ga.',Illinois:'Ill.',Indiana:'Ind.',Kansas:'Kan.',Kentucky:'Ky.',Louisiana:'La.',Maine:'Me.',Maryland:'Md.',Massachusetts:'Mass.',Michigan:'Mich.',Minnesota:'Minn.',Mississippi:'Miss.',Missouri:'Mo.',Montana:'Mont.',Nebraska:'Neb.',Nevada:'Nev.','New Hampshire':'N.H.','New Jersey':'N.J.','New Mexico':'N.M.','New York':'N.Y.','North Carolina':'N.C.','North Dakota':'N.D.',Oklahoma:'Okla.',Oregon:'Or.',Pennsylvania:'Pa.','Rhode Island':'R.I.','South Carolina':'S.C.','South Dakota':'S.D.',Tennessee:'Tenn.',Texas:'Tex.',Vermont:'Vt.','West Virginia':'W. Va.',Virginia:'Va.',Washington:'Wash.',Wisconsin:'Wis.',Wyoming:'Wyo.'};
+const PLACE={...ST,Alaska:'Alaska',Hawaii:'Haw.',Idaho:'Idaho',Iowa:'Iowa',Ohio:'Ohio',Utah:'Utah','District of Columbia':'D.C.','Puerto Rico':'P.R.','United States':'U.S.'};
+const CITY={Austin:'Aus.',Baltimore:'Balt.',Boston:'Bos.',Chicago:'Chi.',Dallas:'Dall.',Denver:'Denv.','Fort Worth':'Ft. Wor.',Houston:'Hou.',Jacksonville:'Jack.','Las Vegas':'L.V.','Los Angeles':'L.A.',Miami:'Mia.',Nashville:'Nash.','New York City':'N.Y.C.',Philadelphia:'Phila.',Phoenix:'Phx.','San Antonio':'S.A.','San Diego':'S.D.','San Francisco':'S.F.','San Jose':'S.J.'};
+const GEO={...CITY,...PLACE},GEOK=Object.keys(GEO).sort((a,b)=>b.length-a.length);
+const EIGHT={And:'&',Association:'Ass’n',Brothers:'Bros.',Company:'Co.',Corporation:'Corp.',Incorporated:'Inc.',Limited:'Ltd.',Number:'No.'};
+const plural=a=>a.endsWith('.')?a.slice(0,-1)+'s.':a+'s';
+const abbrWord=(w,map)=>{const m=/^([“‘(]*)(.*?)([,;:)’”]*)$/.exec(w);let c=m[2],a=map[c];
+  if(!a&&/s$/.test(c)&&map[c.slice(0,-1)])a=plural(map[c.slice(0,-1)]);
+  if(!a&&/ies$/.test(c)&&map[c.slice(0,-3)+'y'])a=plural(map[c.slice(0,-3)+'y']);
+  return a?m[1]+a+m[3]:w};
+// Reverse map: lets a pasted "Dep't" become "Department" for textual sentences.
+const REV={};for(const[k,a]of Object.entries(T6)){if(!REV[a])REV[a]=k}
+Object.assign(REV,{'Env’t':'Environmental','Fed.':'Federal','Am.':'America','Nat’l':'National','Educ.':'Education','Fin.':'Financial','Inst.':'Institute','Elec.':'Electric','Tech.':'Technology','Emp.':'Employment','Sec.':'Security','Def.':'Defense','Regul.':'Regulatory','Transp.':'Transportation','Med.':'Medical','Off.':'Office','Indus.':'Industries','Prot.':'Protection','Comm.':'Committee','Cong.':'Congress','Const.':'Constitutional','Schs.':'Schools','Gen.':'General','Res.':'Resources','Cty.':'County','Univ.':'University','Techs.':'Technologies','Sys.':'Systems'});
+const KEEP=/^(Co|Corp|Inc|Ltd|No|Bros|N|S|E|W|S\.S|St|Pro|J|Mar|Just|Pol|Tel)\.$|^Ass’n$/;
+const AMBIG=new Set(['Am.','Fed.','Sec.','Elec.','Fin.','Emp.','Def.','Const.','Env’t','Inst.','Off.','Indus.','Res.','Comm.','Educ.','Tech.','Regul.','Med.','Transp.']);
+
+function expand(name,log){return clean(name).split(' ').map((w,i)=>{
+  const c=w.replace(/,$/,''),t=w.slice(c.length);
+  if(KEEP.test(c))return w;
+  let r=REV[c];if(!r&&/s\.$/.test(c)&&REV[c.slice(0,-2)+'.'])r=REV[c.slice(0,-2)+'.']+'s';
+  if(!r)return w;
+  if(log&&AMBIG.has(c))log.push(`Read “${c}” as “${r}”. Several words share that abbreviation, so confirm the spelled-out name.`);
+  return r+t}).join(' ')}
+
+const BUS=/\b(Ass’n|Bros\.|Co\.|Corp\.|R\.R\.)/;
+const stateCourt=(court,rep)=>!!court&&!/Cir\.|^(N|S|E|W|C|M)\.D\.|^D\. |Bankr|Fed\. Cl|T\.C\./.test(court)||/^(Cal|N\.Y|A\.D|Ill|Mass|Wash|Ohio)/.test(rep||'');
+function party(p,o){ // o:{full:bool (T6+T10), state:bool, log}
+  const L=o.log||[];let s=p.trim();
+  const drop=(re,to,why)=>{const n=s.replace(re,to).trim();if(n!==s&&n){L.push(why);s=n}};
+  drop(/,?\s+et al\.?$/i,'','Dropped “et al.” (Rule 10.2.1(a)).');
+  if(!/^The (King|Queen)$/.test(s))drop(/^The /,'','Dropped “The” at the start of a party name (Rule 10.2.1(d)).');
+  if(/^(State|Commonwealth|People) of /.test(s)){
+    const w=s.split(' ')[0];
+    if(o.state)drop(/^(State|Commonwealth|People) of .*$/,w,`Shortened to “${w}” because a state court decided the case (Rule 10.2.1(f)).`);
+    else drop(/^(People of the State|State|Commonwealth|People) of (the )?/,'',`Dropped “${w} of” (Rule 10.2.1(f)).`);
+  }
+  drop(/^United States of America$/,'United States','Dropped “of America” (Rule 10.2.1(f)).');
+  s=s.replace(/,? L\.?L\.?C\.?$/,' LLC').replace(/,? L\.?L\.?P\.?$/,' LLP').replace(/,? L\.?P\.?$/,' L.P.');
+  const whole=s;
+  let ws=s.split(' ').map((w,i)=>{
+    if(/^and$/i.test(w))return '&';
+    if(i===0&&!o.full)return w;
+    return abbrWord(w,EIGHT)});
+  s=ws.join(' ');
+  if(o.full&&!GEO[whole]){
+    const b=s;
+    for(const g of GEOK)if(GEO[g]!==g)s=s.replace(new RegExp('(^|[ (])'+g+'(?=$|[ ,)’])','g'),(m,a)=>a+GEO[g]);
+    if(s!==b)L.push(`Abbreviated place names: “${b}” to “${s}” (Table T10).`);
+    const c=s;s=s.split(' ').map(w=>abbrWord(w,T6)).join(' ');
+    s=s.replace(/\b([NSEW]\.) (?=[NSEW]\.(?: |$))/g,'$1');
+    if(s!==c)L.push(`Abbreviated: “${c}” to “${s}” (Table T6).`);
+  }
+  s=s.replace(/ (Inc|Ltd|Co|Corp)$/,' $1.');
+  if(BUS.test(s.replace(/,? (Inc\.|Ltd\.|LLC|N\.A\.|F\.S\.B\.)$/,'')))drop(/,? (Inc\.|Ltd\.|LLC|N\.A\.|F\.S\.B\.)$/,'','Dropped the second business designation (Rule 10.2.1(h)).');
+  return s}
+function caseName(raw,o){
+  let s=expand(raw,o.log).replace(/\s+(vs?|versus)\.?\s+/i,' v. '),pre='';
+  const m=/^(In re|Ex parte|In the Matter of|Matter of|Estate of)\s+/i.exec(s);
+  if(m&&!/^estate/i.test(m[1])){pre=/^ex/i.test(m[1])?'Ex parte':'In re';
+    if(/matter/i.test(m[1]))(o.log||[]).push('Changed “Matter of” to “In re” (Rule 10.2.1(b)).');s=s.slice(m[0].length)}
+  const ps=s.split(' v. ').slice(0,2).map(p=>{const x=p.split(/ ex rel\.? /i);return x.map(q=>party(q,o)).join(' \uE004 ')});
+  return {pre,ps}}
+const joinName=(n,ital)=>{const w=s=>ital?s.replace(/\uE004/g,'ex rel.'):s.split('\uE004').join(I('ex rel.'));
+  const body=n.ps.map(w).join(' v. ');
+  return ital?I((n.pre?n.pre+' ':'')+body):(n.pre?I(n.pre)+' ':'')+body};
+const GOV=/^(United States|State|People|Commonwealth|City of|Cnty\. of|County of|Comm’r|Commissioner|U\.S\.|Dep’t)/;
+function shortName(src){if(clean(src.short))return clean(src.short);
+  const n=caseName(src.name||'',{full:true,state:stateCourt(src.court,src.reporter)});
+  let p=n.ps[0]||'';if(n.ps[1]&&(GOV.test(p)||PLACE[p]))p=n.ps[1];
+  p=p.replace(/\s*\uE004.*/,'').replace(/,? (Inc\.|Ltd\.|LLC|LLP|L\.P\.|Corp\.|Co\.)$/,'');return p}
+
+const REP={};'U.S.|S. Ct.|L. Ed.|L. Ed. 2d|F.|F.2d|F.3d|F.4th|F. Supp.|F. Supp. 2d|F. Supp. 3d|F. App’x|F.R.D.|B.R.|Fed. Cl.|T.C.|Cal.|Cal. 2d|Cal. 3d|Cal. 4th|Cal. 5th|Cal. App.|Cal. App. 2d|Cal. App. 3d|Cal. App. 4th|Cal. App. 5th|Cal. Rptr.|Cal. Rptr. 2d|Cal. Rptr. 3d|P.|P.2d|P.3d|A.|A.2d|A.3d|N.E.|N.E.2d|N.E.3d|N.W.|N.W.2d|N.W.3d|S.E.|S.E.2d|S.W.|S.W.2d|S.W.3d|So.|So. 2d|So. 3d|N.Y.|N.Y.2d|N.Y.3d|A.D.|A.D.2d|A.D.3d|N.Y.S.|N.Y.S.2d|N.Y.S.3d|Mass.|Ill. 2d|Wash. 2d|WL|LX'.split('|').forEach(r=>REP[r.toLowerCase().replace(/[^a-z0-9]/g,'')]=r);
+const reporter=(r,log)=>{const c=clean(r),n=REP[c.toLowerCase().replace(/[^a-z0-9]/g,'')];if(n&&n!==c&&log)log.push(`Corrected the reporter to “${n}” (Table T1, Rule 6.1(a)).`);return n||c};
+const COURTS=['1st Cir.','2d Cir.','3d Cir.','4th Cir.','5th Cir.','6th Cir.','7th Cir.','8th Cir.','9th Cir.','10th Cir.','11th Cir.','D.C. Cir.','Fed. Cir.','N.D. Cal.','C.D. Cal.','E.D. Cal.','S.D. Cal.','S.D.N.Y.','E.D.N.Y.','N.D.N.Y.','W.D.N.Y.','D. Mass.','D.D.C.','D.N.J.','E.D. Pa.','N.D. Ill.','S.D. Tex.','E.D. Tex.','W.D. Tex.','N.D. Tex.','W.D. Wash.','D. Del.','E.D. Va.','Cal.','Cal. Ct. App.','N.Y.','N.Y. App. Div.','Mass.','Mass. App. Ct.','Del.','Del. Ch.'];
+const ORD={first:'1st',second:'2d','2nd':'2d',third:'3d','3rd':'3d',fourth:'4th',fifth:'5th',sixth:'6th',seventh:'7th',eighth:'8th',ninth:'9th',tenth:'10th',eleventh:'11th','d.c.':'D.C.',federal:'Fed.'};
+function court(c0,rep,log){let c=clean(c0),b=c;
+  const m=/^(\S+) cir(?:cuit|\.)?$/i.exec(c);if(m)c=(ORD[m[1].toLowerCase()]||m[1])+' Cir.';
+  c=COURTS.find(x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')===c.toLowerCase().replace(/[^a-z0-9]/g,''))||c;
+  if(c!==b&&log)log.push(`Corrected the court to “${c}” (Table T7).`);
+  if(/^(U\.S\.|S\. Ct\.|L\. Ed\.)/.test(rep))return '';
+  if(/^Cal\. App\./.test(rep))return 'Ct. App.';
+  if(/^Cal\.( \d|$)/.test(rep)||/^N\.Y\.(\d|$)/.test(rep))return '';
+  if(/^A\.D\./.test(rep))return /^N\.Y\. /.test(c)?c.slice(5):c||'App. Div.';
+  if(/^(Mass|Ill|Wash)\./.test(rep)&&c===rep.replace(/ ?\d.*$/,''))return '';
+  return c}
+const MON=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sep.','Oct.','Nov.','Dec.'];
+function date(d){const c=clean(d);let m=/^(\d{4})-(\d\d?)-(\d\d?)$/.exec(c);if(m&&MON[m[2]-1])return `${MON[m[2]-1]} ${+m[3]}, ${m[1]}`;
+  m=/^(\d\d?)\/(\d\d?)\/(\d{4})$/.exec(c);if(m&&MON[m[1]-1])return `${MON[m[1]-1]} ${+m[2]}, ${m[3]}`;
+  return c.replace(/^([A-Za-z]{3})[a-z]*\.?(?= )/,(w,a)=>MON.find(x=>x.slice(0,3).toLowerCase()===a.toLowerCase())||w)}
+const commas=s=>s.replace(/\d{5,}/g,n=>n.replace(/\B(?=(\d{3})+$)/g,','));
+function pin(p,star){let s=clean(p).replace(/^(at|pp?\.)\s+/i,'').replace(/\bn\. +/g,'n.').replace(/(\d)n\.(\d)/g,'$1 n.$2');
+  if(star)s=s.replace(/\*/g,'').replace(/^(?=\d)/,'*');
+  return s.replace(/(\d+)\s*[-–—]\s*(\d+)/g,(m,a,b)=>{if(b.length>2&&a.length>=b.length-1){let i=0;while(i<b.length-2&&a.length===b.length&&a[i]===b[i])i++;b=b.slice(i)}return a+'–'+b})}
+const EDN=e=>{const c=clean(e).replace(/ ?(ed\.?|edition)$/i,'').toLowerCase(),n=parseInt(ORD[c]||c);if(!n)return clean(e);if(n===1)return '';
+  const t=n%100;return n+(t>10&&t<14?'th':n%10===1?'st':n%10===2?'d':n%10===3?'d':'th')+' ed.'};
+
+// Periodicals (Table T13)
+const JW={Law:'L.',Laws:'L.',Review:'Rev.',Quarterly:'Q.',Journal:'J.',University:'U.',Harvard:'Harv.',Stanford:'Stan.',Columbia:'Colum.',California:'Calif.',Georgetown:'Geo.',Northwestern:'Nw.',Chicago:'Chi.',Washington:'Wash.',Legal:'Legal',Legislation:'Legis.',Studies:'Stud.',Problems:'Probs.',Contemporary:'Contemp.',Comparative:'Compar.',Perspectives:'Persps.',Annual:'Ann.',Rights:'Rts.',Liberties:'Liberties',Ethics:'Ethics',Philosophy:'Phil.',History:'Hist.',Survey:'Surv.',Forum:'F.',Society:'Soc’y',Science:'Sci.',Politics:'Pol.',Gender:'Gender',Women:'Women',Trade:'Trade',Intellectual:'Intell.',Property:'Prop.',Planning:'Plan.',Management:'Mgmt.',Register:'Reg.',Bulletin:'Bull.',Review:'Rev.',Health:'Health',Medicine:'Med.',State:'St.'};
+const JX={'New York University Law Review':'N.Y.U. L. Rev.','Boston University Law Review':'B.U. L. Rev.','Boston College Law Review':'B.C. L. Rev.','UCLA Law Review':'UCLA L. Rev.','George Washington Law Review':'Geo. Wash. L. Rev.','Southern California Law Review':'S. Cal. L. Rev.','University of California Davis Law Review':'U.C. Davis L. Rev.','UC Davis Law Review':'U.C. Davis L. Rev.','Journal of Law and Economics':'J.L. & Econ.'};
+function journal(j0,log){const j=clean(j0).replace(/^The /,'');const hit=Object.keys(JX).find(k=>k.toLowerCase()===j.toLowerCase());let r;
+  if(hit)r=JX[hit];else if(/\.( |$)/.test(j))r=j;else if(!j.includes(' '))r=j;else{let s=j.replace(/,/g,'');
+    for(const g of GEOK)if(PLACE[g]&&g!=='California'&&g!=='Washington')s=s.replace(new RegExp('\\b'+g+'\\b','g'),PLACE[g].replace(/ /g,NB));
+    r=s.split(' ').filter(w=>!/^(of|the|on|in|for)$/i.test(w)).map(w=>/^and$/i.test(w)?'&':abbrWord(w,{...T6,...JW})).join(' ').replace(/\bL\. (?=[JQ]\.)/g,'L.').replace(/\bJ\. (?=L\.)/g,'J.').replaceAll(NB,' ')}
+  if(r!==clean(j0)&&log)log.push(`Abbreviated the journal to “${r}” (Table T13).`);return r}
+const authors=a=>clean(a).split(/\s*;\s*/).filter(Boolean).map(x=>{const m=/^([^,]+), (?!Jr|Sr|I)(.+)$/.exec(x);return m?m[2]+' '+m[1]:x});
+const amp=l=>l.length>3?l[0]+' et al.':l.length>1?l.slice(0,-1).join(', ')+' & '+l.at(-1):l[0]||'';
+const last=a=>{const w=a.replace(/,? (Jr\.?|Sr\.?|I{2,3}|IV)$/,'').split(' ');let i=w.length-1;while(i>0&&/^(van|von|de|del|der|la|le|di|da)$/i.test(w[i-1]))i--;return w.slice(i).join(' ')};
+const INST=/\b(Inst|Ass’n|Dep’t|Comm|Council|Center|Commission|Department|Agency|Office|University|Union|Institute|Association|Found|Bureau|Board|Group|Project|Congress)/;
+const lasts=a=>amp(authors(a).map(x=>INST.test(x)?x:last(x)));
+
+function section(s0,p0){let s=clean(s0).replace(/^(§+|sections?|secs?\.?)\s*/i,''),p=clean(p0).replace(/^(§+|sections?|secs?\.?)\s*/i,'');
+  if(p)s=/^\(/.test(p)?s.replace(/\(.*$/,'')+p:p;
+  s=s.replace(/(\d+)\s*(?:-|–|—|to)\s*(\d+)(?=$|[ ,])/g,(m,a,b,o,t)=>/[a-z.]$/i.test(t.slice(0,o))||+b<=+a?m:a+'–'+b);
+  return s}
+const sym=s=>/,|–|;/.test(s)?'§§':'§';
+const FEDCODE=/^(U\.?\s?S\.?\s?C\.?(\s?A\.?|\s?S\.?)?)$/i;
+const code=c=>{const x=clean(c)||'U.S.C.';if(FEDCODE.test(x))return {t:x.replace(/[^A-Za-z]/g,'').toUpperCase().replace(/^USC$/,'U.S.C.').replace(/^USCA$/,'U.S.C.A.').replace(/^USCS$/,'U.S.C.S.'),fed:1};return {t:x}};
+const ROM=n=>{const R=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let o='';for(const[v,r]of R)while(n>=v){o+=r;n-=v}return o};
+const ORDW='First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh Twelfth Thirteenth Fourteenth Fifteenth Sixteenth Seventeenth Eighteenth Nineteenth Twentieth Twenty-First Twenty-Second Twenty-Third Twenty-Fourth Twenty-Fifth Twenty-Sixth Twenty-Seventh'.split(' ');
+function provision(p,us){let s=clean(p);if(us)ORDW.forEach((w,i)=>{s=s.replace(new RegExp('^(the )?'+w+' amendment','i'),'amend. '+(i+1))});
+  s=s.replace(/\b(preamble|pmbl\.?)(?![a-z])/i,'pmbl.').replace(/\bart(icle|\.)?\s+/ig,'art. ').replace(/\bamend(ment|\.)?\s+/ig,'amend. ').replace(/\b(section|sec\.?)\s+|§\s*/ig,'§'+NB).replace(/\b(clause|cl\.?)\s+/ig,'cl. ');
+  if(us)s=s.replace(/\b(art|amend)\. (\d+)/g,(m,a,n)=>a+'. '+ROM(+n)).replace(/\b(art|amend)\. ([ivx]+)\b/g,(m,a,n)=>a+'. '+n.toUpperCase());
+  return s}
+
+// Separate opinions and weight of authority (Rule 10.6.1)
+const OPS=['','concurring','concurring in the judgment','concurring in part','concurring in part and dissenting in part','dissenting','dissenting in part','dissenting from denial of certiorari','plurality opinion','per curiam'];
+const noJudge=o=>/^(plurality|per curiam)/.test(o);
+function opinion(src,ct){const o=clean(ct.op);if(!o||src.type!=='case')return '';if(noJudge(o))return `(${o})`;
+  let j=clean(ct.judge).replace(/^(chief )?(justice|judge) /i,(m,c)=>c?'\uE005':'');if(!j)return `(___, J., ${o})`;
+  const chief=j[0]==='\uE005';j=j.replace('\uE005','');
+  if(!/,? ?(C\.? ?J|JJ?)\.?$/i.test(j)){const many=/ and | & |,/.test(j);j=j.replace(/ and /g,' & ')+', '+(many?'JJ.':chief||(j==='Roberts'&&+src.year>2005&&/^(U\.S\.|S\. Ct\.|L\. Ed\.)/.test(reporter(src.reporter)))?'C.J.':'J.')}
+  else j=j.replace(/,? ?(C\.? ?J|JJ?)\.?$/i,(m,t)=>', '+(/c/i.test(t)?'C.J.':t.toUpperCase()+'.'));
+  return `(${j}, ${o})`}
+function readOpinion(p){const parts=clean(p).split(/\)\s*\(/),r={op:'',judge:'',paren:''},rest=[];
+  for(const x of parts){const m=/^(.+?, (?:C\.J|JJ?)\.), (.+)$/.exec(x);
+    if(!r.op&&m&&OPS.includes(m[2])){r.op=m[2];r.judge=m[1]}else if(!r.op&&noJudge(x)&&OPS.includes(x))r.op=x;else if(x)rest.push(x)}
+  r.paren=rest.join(') (');return r}
+
+const TYPES={case:'Case',statute:'Statute',regulation:'Regulation',article:'Journal article',book:'Book',constitution:'Constitution',web:'Website'};
+const url=u=>clean(u);
+// pieces: every form of one source
+function piece(form,src,ct,ctx={}){
+  const law=(ctx.style||'law')==='law',log=ctx.log||[],B=law?SC:x=>x,p0=clean(ct.pin);let s='';
+  const T=src.type;
+  if(T==='case'){
+    const rep=reporter(src.reporter,log),wl=/^(WL|LX|.*LEXIS)$/.test(rep),vol=clean(src.volume),pg=clean(src.page),st=stateCourt(clean(src.court),rep);
+    const base=`${vol} ${rep}`.trim(),P=pin(p0,wl),crt=court(src.court,rep,log);
+    const nm=full=>joinName(caseName(src.name||'',{full,state:st,log}),!law||!full);
+    const paren=[crt,wl?date(src.date)||clean(src.year):clean(src.year)].filter(Boolean).join(' ');
+    const tail=(wl?(clean(src.docket)?'No. '+clean(src.docket).replace(/^no\.? */i,'')+', ':'')+`${base} ${pg}${P?', at '+P:''}`:`${base} ${pg}${P?', '+P:''}`)+(paren?` (${paren})`:'');
+    if(form==='full')s=`${nm(true)}, ${tail}`;
+    if(form==='rest')s=tail;
+    if(form==='short'){const n=I(shortName(src));s=wl?`${n}, ${base} ${pg}${P?', at '+P:''}`:P?`${n}, ${base} at ${P}`:`${n}, ${base} ${pg}`}
+    if(form==='text')s=law?nm(false):`${nm(false)}, ${tail}`;
+    if(form==='textshort')s=I(shortName(src))+(law?'':P?`, ${base} at ${P}`:'');
+    if(form==='id')s=I('id.')+(P?' at '+P:'');
+  }
+  if(T==='statute'){const c=code(src.code),sec=section(src.section,p0),y=[clean(src.publisher),clean(src.year)].filter(Boolean).join(' ');
+    const cite=`${clean(src.title)?clean(src.title)+' ':''}${c.fed||!law?c.t:SC(c.t)} ${sym(sec)}${NB}${sec}`;
+    const n=clean(src.name);
+    if(form==='full')s=(n?n+', ':'')+cite+(y?` (${y})`:'');
+    if(form==='short')s=`${sym(sec)}${NB}${sec}`;
+    if(form==='text')s=(n?n+', ':'')+cite.replace(/[\uE002\uE003]/g,'');
+    if(form==='textshort')s=(sym(sec)==='§§'?'sections ':'section ')+sec;
+    if(form==='id')s=I('id.')+(ctx.prevPin!==undefined?(section(src.section,ctx.prevPin)===sec?'':` ${sym(sec)}${NB}${sec}`):p0?` ${sym(sec)}${NB}${sec}`:'');
+  }
+  if(T==='regulation'){const fr=/fed\.? ?reg/i.test(src.code||''),n=clean(src.name);
+    if(fr){const P=commas(pin(p0)),b=`${clean(src.title)} Fed. Reg.`,pg=commas(clean(src.section).replace(/,/g,'')),d=date(src.year),cod=clean(src.codified);
+      const full=`${n?n+', ':''}${b} ${pg}${P?', '+P:''}${d?` (${d})`:''}${cod?` (to be codified at ${cod})`:''}`;
+      if(form==='full'||form==='text')s=full;
+      if(form==='short'||form==='textshort')s=P?`${b} at ${P}`:`${b} ${pg}`;
+      if(form==='id')s=I('id.')+(P?' at '+P:'');
+    }else{const sec=section(src.section,p0),c=`${clean(src.title)} C.F.R. ${sym(sec)}${NB}${sec}`,y=clean(src.year);
+      if(form==='full')s=(n?n+', ':'')+c+(y?` (${y})`:'');
+      if(form==='short')s=`${sym(sec)}${NB}${sec}`;
+      if(form==='text')s=(n?n+', ':'')+c;
+      if(form==='textshort')s=(sym(sec)==='§§'?'sections ':'section ')+sec;
+      if(form==='id')s=I('id.')+(ctx.prevPin!==undefined?(section(src.section,ctx.prevPin)===sec?'':` ${sym(sec)}${NB}${sec}`):p0?` ${sym(sec)}${NB}${sec}`:'');
+    }}
+  if(T==='constitution'){const us=/^(u\.? ?s\.?|united states)( const\.?)?$/i.test(clean(src.jur)||'U.S.'),j=us?'U.S.':clean(src.jur).replace(/ const\.?$/i,''),pr=provision(p0||src.provision,us);
+    if(form==='full')s=B(`${PLACE[j]||j} Const.`)+' '+pr;
+    if(form==='id')s=I('id.')+(ctx.prevPin!==undefined&&provision(ctx.prevPin||src.provision,us)===pr?'':p0?' '+pr:'');
+    if(form==='text'){const m=/^amend\. ([IVX]+)(.*)$/.exec(pr),i=m?ORDW.findIndex((_,k)=>ROM(k+1)===m[1]):-1;
+      const rest=x=>x.replace(/^, /,'').replace(/§\u00a0/g,'Section ').replace(/cl\. /g,'Clause ').replace(/art\. /g,'Article ');
+      s=m&&us?(rest(m[2])?rest(m[2])+' of ':'')+`the ${ORDW[i]||m[1]} Amendment`:/pmbl/.test(pr)?'the Preamble':rest(pr)}
+  }
+  const P=pin(p0);
+  if(T==='article'||T==='book'||T==='web'){
+    const au=amp(authors(src.author||'')),ti=clean(src.name),la=lasts(src.author||'');
+    const supra=()=>{const n=ctx.first;const who=la||ti;return (T==='book'?B(who):la?who:I(who))+`, ${I('supra')}${n?' note '+n:law?' note ___':''}`+(P?', at '+P:'')};
+    if(form==='supra')s=supra();
+    if(form==='id')s=I('id.')+(P?' at '+P:'');
+    if(form==='text')s=I(ti);
+    if(form==='full'){
+      if(T==='article'){const v=clean(src.volume);s=[au,clean(src.desig),I(ti)].filter(Boolean).join(', ')+`, ${v?v+' ':''}${B(journal(src.journal,log))} ${clean(src.page)}${P?', '+P:''}${src.year?` (${clean(src.year)})`:''}`}
+      if(T==='book'){const v=clean(src.volume),d=[clean(src.editor)?clean(src.editor).replace(/,? eds?\.?$/,'')+(/;|&| and /.test(src.editor)?' eds.':' ed.'):'',EDN(src.edition)].filter(Boolean).join(', ');
+        const y=clean(src.year),pr=d?(/ eds?\.$/.test(d)&&!EDN(src.edition)?`${d}, ${y}`:clean(src.editor)?`${d} ${y}`:`${d} ${y}`):y;
+        s=(v?v+' ':'')+(au?B(au)+', ':'')+(law?SC(ti):I(ti))+(P?(/\d$/.test(ti)?', at ':' ')+P:'')+(pr?` (${pr.trim()})`:'')}
+      if(T==='web'){const d=date(src.date),lv=date(src.visited);s=[au,I(ti),B(clean(src.site))].filter(Boolean).join(', ')+(d?` (${d})`:'')+(src.url?`, ${url(src.url)}`:'')+(!d&&lv?` (last visited ${lv})`:'')+(clean(src.perma)?` [${url(src.perma)}]`:'')}
+    }}
+  const op=opinion(src,ct);if(s&&op&&(!/^text/.test(form)||!law&&(form==='text'||P)))s+=' '+op;
+  if(s&&form!=='text'&&form!=='textshort'){
+    const pa=clean(ct.paren);if(pa)s+=' '+pa.split(/\)\s*\(/).map(x=>`(${x.replace(/^\(|\)$/g,'').replace(/\.$/,m=>/[”]$/.test(x)?m:'')})`).join(' ');
+    const h=clean(src.history);if(h&&(form==='full'||form==='rest'))s+=', '+h.replace(/^,\s*/,'').replace(/^((?:aff’d|rev’d|cert\. denied|vacated|overruled by|abrogated by|superseded by statute|modified|aff’g|rev’g)[^,\d]*?)(?=,|$| \d)/i,(m)=>I(m))}
+  return s}
+const SIG=['','E.g.,','Accord','See','See, e.g.,','See also','Cf.','But see','But see, e.g.,','But cf.','See generally'];
+const kind=s=>/^But/.test(s)?3:s==='See generally'?4:1;
+const sig=(s,low)=>s?I(low?s[0].toLowerCase()+s.slice(1):s)+' ':'';
+const cap=s=>s.replace(/^(\uE000?)id\./,'$1Id.');
+const stop=s=>/\.$/.test(plain(s))?s:s+'.';
+const FORMS={case:['full','short','id','text','rest','textshort'],statute:['full','short','id','text','textshort'],regulation:['full','short','id','text','textshort'],constitution:['full','id','text'],article:['full','supra','id','text'],book:['full','supra','id','text'],web:['full','supra','id','text']};
+const FN={full:'Full',short:'Short',id:'Id.',supra:'Supra',text:'In a sentence',rest:'Footnote, case named in text',textshort:'Sentence, later mention'};
+
+function checks(form,src,ct){const w=[],need=(k,l)=>{if(!clean(src[k]))w.push(`${l} is missing.`)},T=src.type,cite=!/^text/.test(form),p=clean(ct.pin);
+  if(T==='case'){need('name','Case name');need('volume','Volume');need('reporter','Reporter');need('page','First page');const r=reporter(src.reporter||'');
+    if(/^(WL|LX)$/.test(r)){need('docket','Docket number');need('date','Full decision date')}else need('year','Year');
+    if(clean(src.reporter)&&!/^(U\.S\.|S\. Ct\.|L\. Ed\.|Cal\.( |$)(?!Rptr)|N\.Y\.(\d|$)|A\.D\.)/.test(r)&&!clean(src.court))w.push('Court is missing. This reporter does not identify the court (Rule 10.4).');
+    if(/^\D*$/.test(src.name||'')&&!/ v\.? | vs\.? |^In re|^Ex parte|Matter of/i.test(src.name||'')&&clean(src.name))w.push('No “v.” or “In re” found in the case name.');
+    for(const q of expand(src.name||'').split(/ v\.? /)){const z=q.split(' ');if((z.length===2||z.length===3)&&z.every(x=>/^[A-Z][a-z’]+$|^[A-Z]\.$/.test(x)&&!T6[x]&&!EIGHT[x]&&!T6[x.replace(/s$/,'')])&&!GEO[q]&&!/^(In|Ex|State|City|People|The|County)\b/.test(q))w.push(`If “${q}” is a person, keep only the surname (Rule 10.2.1(g)).`)}
+  }
+  if(T==='statute'){need('section','Section');const c=code(src.code);if(c.fed)need('title','Title number');else if(!clean(src.year))w.push('State codes need a year, and often a publisher (Table T1.3).');if(/et\.? seq/i.test((src.section||'')+p))w.push('Replace “et seq.” with the actual section range (Rule 3.3(b)).')}
+  if(T==='regulation'){need('title','Title or volume');need('section','Section or page');need('year',/fed/i.test(src.code||'')?'Full date':'Year')}
+  if(T==='constitution'&&!p)need('provision','Provision');
+  if(T==='article'){need('author','Author');need('name','Title');need('journal','Journal');need('page','First page');need('year','Year')}
+  if(T==='book'){need('name','Title');need('year','Year');if(!clean(src.author)&&!clean(src.editor))w.push('Author or editor is missing.')}
+  if(T==='web'){need('name','Title');need('url','URL');if(!clean(src.date)&&!clean(src.visited))w.push('Add a publication date or a last-visited date (Rule 18.2).')}
+  if(T==='case'){const o=clean(ct.op),j=clean(ct.judge);if(o&&!noJudge(o)&&!j)w.push('Add the judge who wrote the separate opinion (Rule 10.6.1).');if(j&&(!o||noJudge(o)))w.push('A judge is entered, but the opinion type does not use one. Choose concurring or dissenting.');if(o&&!noJudge(o)&&cite&&!p)w.push('Pincite the page in the separate opinion, not the majority.')}
+  if(cite){
+    if(/^(case|article|book)$/.test(T)&&!p&&form!=='id'&&ct.signal!=='See generally')w.push('No pincite. The 22nd edition expects one except after “See generally” (Rule 1.2(f)).');
+    if(/^(See also|Cf\.|But cf\.|See generally)$/.test(ct.signal||'')&&!clean(ct.paren))w.push(`“${ct.signal}” needs an explanatory parenthetical in the 22nd edition (Rule 1.2).`);
+  }
+  return w}
+// One source on its own
+function one(form,src,ct={},ctx={}){const log=[];let s=piece(form,src,ct,{...ctx,log});const cite=!/^text/.test(form);
+  if(cite&&s){const g=sig(ct.signal);s=stop(g?g+s:cap(s))}
+  return {s,log:[...new Set(log)],warn:checks(form,src,ct)}}
+// A whole run of footnotes: chooses full, short, id. or supra for each cite
+function notes(list,srcs,style='law'){const seen={},first={};const flat=[];
+  return list.map((n,i)=>{const N=i+1,prev=list[i-1];let out='',prevKind=0;const forms=[],warn=[];
+    (n.cites||[]).forEach((c,k)=>{const src=srcs[c.src];if(!src){forms.push('');return}
+      let before=null;
+      if(k>0)before=n.cites[k-1];else if(prev&&prev.cites?.length&&new Set(prev.cites.map(x=>x.src)).size===1)before=prev.cites.at(-1);
+      const idOK=before&&before.src===c.src,near=seen[c.src]!==undefined&&N-seen[c.src]<=5,T=src.type,sup=/article|book|web/.test(T);
+      let auto=idOK&&!(clean(before.pin)&&!clean(c.pin)&&!/statute|constitution/.test(T))?'id':seen[c.src]===undefined?'full':sup?'supra':T==='constitution'?'full':near?'short':'full';
+      const form=c.form&&FORMS[T].includes(c.form)&&!/^text/.test(c.form)?c.form:auto;forms.push({form,auto,forced:!!c.form&&form!==auto});
+      if(form==='id'&&!idOK)warn.push('“Id.” only works when the preceding cite is this same source, standing alone (Rule 4.1).');
+      if(form==='short'&&!near)warn.push('A short form needs a cite in this footnote or the five before it (Rule 10.9).');
+      if(form==='supra'&&first[c.src]===undefined)warn.push('“Supra” needs an earlier full cite.');
+      const ctx={style,first:first[c.src],...(idOK?{prevPin:before.pin||''}:{})};
+      let b=piece(form,src,c,ctx);
+      if(form==='id'&&idOK&&!/statute|constitution/.test(T)&&T!=='regulation'&&clean(c.pin)&&pin(before.pin)===pin(c.pin))b=b.replace(/^(\uE000id\.\uE001) at \S+/,'$1');
+      warn.push(...checks(form,src,c));
+      const g=c.signal||'',kd=kind(g);
+      if(k===0)out=g?sig(g)+b:cap(b);
+      else if(kd!==prevKind||(!g&&n.cites[k-1].signal))out=stop(out)+' '+(g?sig(g)+b:cap(b));
+      else out+='; '+(g&&g!==(n.cites[k-1].signal||'')?sig(g,true):'')+b;
+      prevKind=kd;if(first[c.src]===undefined)first[c.src]=N;seen[c.src]=N});
+    const t=clean(n.text);return {n:N,s:[t,out&&stop(out)].filter(Boolean).join(' '),forms,warn:[...new Set(warn)]}})}
+// Paste parser
+function parse(t0){const t=clean(t0).replace(/\u00a0/g,' ').replace(/^(See generally|See also|See, e\.g\.,|See|Cf\.|But see|Accord|E\.g\.,)\s+/,'').replace(/\.$/,'');let m;
+  if(m=/^(?:(.+?), )?(\d+) C\.? ?F\.? ?R\.? ?(?:§+|sec\.)? ?([^\s(]+(?:\([^\s)]+\))*)(?:.*\((\d{4})\))?/i.exec(t))return {type:'regulation',code:'C.F.R.',name:m[1]||'',title:m[2],section:m[3].replace(/,$/,''),year:m[4]||''};
+  if(m=/^(?:(.+?), )?(\d+) Fed\. ?Reg\. ([\d,]+?)(?:, (?:at )?([^()]+?))? \(([^)]+)\)(?: \(to be codified at ([^)]+)\))?/i.exec(t))return {type:'regulation',code:'Fed. Reg.',name:m[1]||'',title:m[2],section:m[3],pin:m[4]||'',year:m[5],codified:m[6]||''};
+  if(m=/^(?:(.+?), )?(\d+) (U\. ?S\. ?C\.(?: ?[AS]\.)?|USCA?S?) ?§* ?([^(]+(?:\([^\s)]{1,5}\))*)(?: \((?:(.+?) )?(\d{4})\))?/i.exec(t))return {type:'statute',code:m[3],name:m[1]||'',title:m[2],section:m[4].trim(),publisher:m[5]||'',year:m[6]||''};
+  if(m=/^(.+?) Const\. (.+)$/i.exec(t))return {type:'constitution',jur:m[1],provision:m[2]};
+  if(m=/^([A-Z][\w.&’ ]+?(?:Code|Stat|Laws|Law|Ann|Comp)[\w.&’ ]*?) §+ ?([^\s(]+(?:\([^\s)]{1,5}\))*)(?: \((?:(.+?) )?(\d{4})\))?$/.exec(t))return {type:'statute',code:m[1],title:'',section:m[2],publisher:m[3]||'',year:m[4]||''};
+  if(m=/^(.+?), (?:No\. (.+?), )?(\d{4}) (WL|LX) (\d+)(?:,? (?:at )?([^()]+?))? \((.+?) ((?:[A-Z][a-z]+\.?) \d+, \d{4})\)/.exec(t))return {type:'case',name:m[1],docket:m[2]||'',volume:m[3],reporter:m[4],page:m[5],pin:m[6]||'',court:m[7],date:m[8]};
+  if((/ v\.? | vs\.? |^In re |^Ex parte |^Matter of /i.test(t.split(/, \d+ /)[0]))&&(m=/^(.+?), (\d+) ([A-Z][A-Za-z0-9.’ ]*?) (\d+)(?:,? (?:at )?([^()]+?))? \((?:(.+?) )?(\d{4})\)(?: \((.+?)\))?(?:, (.+))?$/.exec(t)))return {type:'case',name:m[1],volume:m[2],reporter:m[3],page:m[4],pin:m[5]||'',court:m[6]||'',year:m[7],...readOpinion(m[8]||''),history:m[9]||''};
+  if(m=/^(.+?), (?:(Note|Comment|Essay|Book Review), )?(.+), (\d+) ([A-Z][A-Za-z.&’ ]+?) (\d+)(?:,? (?:at )?([^()]+?))? \((\d{4})\)/.exec(t))return {type:'article',author:m[1].replace(/ (&|and) /g,'; '),desig:m[2]||'',name:m[3],volume:m[4],journal:m[5],page:m[6],pin:m[7]||'',year:m[8]};
+  if(m=/^(.+?), (.+), (https?:\/\/\S+)/.exec(t)){const q=/^(.*), ([^,(]+?)(?: \((.+)\))?$/.exec(m[2])||[];return {type:'web',author:q[1]?m[1]:'',name:q[1]||m[1],site:q[2]||m[2],date:q[3]||'',url:m[3].replace(/,$/,'')}}
+  if(m=/^([^,]+), (.+?)(?:,? (?:at )?(\d+(?:[–-]\d+)?(?:, \d+(?:[–-]\d+)?)*(?: (?:& )?nn?\. ?[\d–-]+)?))? \((?:(\d+\w+) ed\. )?(\d{4})\)$/.exec(t))return {type:'book',author:m[1].replace(/ (&|and) /g,'; '),name:m[2],pin:m[3]||'',edition:m[4]||'',year:m[5]};
+  return null}
+return {OPS,one,notes,parse,html,plain,shortName,TYPES,FORMS,FN,SIG,COURTS,esc,clean}})();
+
+// Everything that touches the Word document lives here.
+const WordLink=(()=>{
+  // Split the engine's marked string into runs of one typeface each.
+  const runs=m=>m.split(/(\uE000[^\uE001]*\uE001|\uE002[^\uE003]*\uE003)/).filter(Boolean).map(r=>({text:r.replace(/[\uE000-\uE003]/g,''),italic:r[0]==='\uE000',caps:r[0]==='\uE002'}));
+  const has=(set,v)=>typeof Office!=='undefined'&&!!Office.context?.requirements?.isSetSupported(set,v);
+  const style=(range,r,caps)=>{range.font.italic=r.italic;if(caps)range.font.smallCaps=r.caps};
+  async function insert(marked,where){
+    const list=runs(marked),caps=has('WordApiDesktop','1.3');
+    await Word.run(async ctx=>{
+      const sel=ctx.document.getSelection(),body=sel.parentBody;body.load('type');await ctx.sync();
+      const inNote=/note/i.test(body.type);
+      if(where==='note'){
+        if(inNote)throw {plain:'Your cursor is already in a footnote. Use Insert at cursor instead.'};
+        if(/^(Header|Footer)$/.test(body.type))throw {plain:'Word can’t put a footnote in a header or footer. Click in your paper first.'};
+        const note=sel.getRange('End').insertFootnote('');note.body.load('text');await ctx.sync();
+        if(!/\s$/.test(note.body.text))list.unshift({text:' ',italic:false,caps:false});
+        for(const r of list)style(note.body.insertText(r.text,'End'),r,caps);
+      }else{
+        let at=sel.getRange('End');
+        for(const r of list){at=at.insertText(r.text,'After');style(at,r,caps)}
+        at.getRange('End').select();
+      }
+      await ctx.sync();
+    });
+    return {capsMissing:!caps&&list.some(r=>r.caps)};
+  }
+  return {insert,runs,ready:()=>has('WordApi','1.5')};
+})();
+
+
+{
+const $=s=>document.querySelector(s),esc=BB.esc,main=$('#main');
+const F={ // [key, label, placeholder, wide]
+case:[['name','Case name, spelled out','Department of Homeland Security v. Regents',1],['short','Short name (optional)','Regents'],['volume','Volume','594'],['reporter','Reporter, WL or LX','U.S.'],['page','First page or WL number','413'],['court','Court (blank for U.S. Supreme Court)','9th Cir.'],['year','Year','2021'],['docket','Docket number (unreported)','20-cv-1234'],['date','Full date (unreported)','Sep. 5, 2021'],['history','Subsequent history','aff’d, 12 F.4th 34 (9th Cir. 2021)',1]],
+statute:[['name','Act name and section (optional)','Clean Air Act § 101',1],['title','Title number (blank for most states)','42'],['code','Code','U.S.C.'],['section','Section','1983'],['publisher','Publisher (state codes)','West'],['year','Year (optional for U.S.C.)','']],
+regulation:[['code','Source','',0,['C.F.R.','Fed. Reg.']],['name','Rule name (optional)','',0],['title','Title (C.F.R.) or volume (Fed. Reg.)','40'],['section','Section (C.F.R.) or first page','122.26'],['year','Year (C.F.R.) or full date','2024'],['codified','To be codified at (Fed. Reg.)','7 C.F.R. pt. 300']],
+constitution:[['jur','Constitution','U.S.'],['provision','Provision','amend. XIV, § 1']],
+article:[['author','Authors, separated by semicolons','Charles A. Reich',1],['name','Article title','The New Property',1],['desig','Student work label (optional)','Note'],['volume','Volume','73'],['journal','Journal, spelled out','Yale Law Journal'],['page','First page','733'],['year','Year','1964']],
+book:[['author','Authors, separated by semicolons','Peter H. Schuck',1],['name','Title','',1],['volume','Volume (optional)',''],['edition','Edition, if not the first','3'],['editor','Editor (optional)',''],['year','Year','1998']],
+web:[['author','Author (optional)','',1],['name','Page title','',1],['site','Site name','Lawfare'],['date','Date posted','Jan. 5, 2024'],['url','URL','https://',1],['perma','Permalink (optional)','https://perma.cc/'],['visited','Last visited, if undated','Dec. 26, 2026']]};
+const opOpts=v=>opts(BB.OPS.map(o=>[o,o?o[0].toUpperCase()+o.slice(1):'Majority']),v);
+let docs={},cur=null,sel=null,tab='src',form='full',ct={pin:'',signal:'',paren:''},store=null,editing=null,ready=false,failed='';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const kids=(k,f)=>Object.values(docs).filter(d=>d.kind===k&&(!f||d.folder===f)).sort((a,b)=>(a.at||0)-(b.at||0));
+const folder=()=>docs[cur],style=()=>folder()?.style||'law';
+const say=t=>{$('#stat').textContent=t};
+// One write at a time per document
+const busy={},want={};
+async function flush(id){if(busy[id]||!store)return;busy[id]=true;say('Saving…');
+  while(id in want){const v=want[id];delete want[id];try{await(v?store.doc(id).set(v):store.doc(id).delete())}catch(e){busy[id]=false;say('Not saved: '+(e.message||e.code)+' Your change is still on screen.');failed=id;if(!(id in want))want[id]=v;return}}
+  busy[id]=false;if(!Object.values(busy).some(Boolean)&&!Object.keys(want).length)say('All changes saved')}
+const tm={};
+function save(d,wait=0){docs[d.id]=d;want[d.id]=JSON.parse(JSON.stringify(d));if(!store)return;clearTimeout(tm[d.id]);say('Saving…');tm[d.id]=setTimeout(()=>Object.keys(want).forEach(flush),wait)}
+function drop(id){delete docs[id];want[id]=null;clearTimeout(tm[id]);if(store)flush(id)}
+let tt;function toast(msg,undo){const t=$('#toast');t.textContent=msg;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:2200)}
+// Every run states its own italic and small-caps setting, so nothing is inherited from where it is pasted
+const runsHtml=m=>m.split(/(\uE000[^\uE001]*\uE001|\uE002[^\uE003]*\uE003)/).filter(Boolean).map(r=>{const i=r[0]==='\uE000',c=r[0]==='\uE002',t=esc(BB.plain(r));return `<span style="font-family:'Times New Roman',serif;font-style:${i?'italic':'normal'};font-variant:${c?'small-caps':'normal'}">${i?'<i>'+t+'</i>':t}</span>`}).join('');
+async function copy(marked){const h=Array.isArray(marked)?marked.map(x=>'<p style="font-style:normal">'+runsHtml(x)+'</p>').join(''):runsHtml(marked),p=Array.isArray(marked)?marked.map(BB.plain).join('\n'):BB.plain(marked);
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([p],{type:'text/plain'})})]);toast('Copied with formatting');return true}
+  catch{const go=e=>{e.preventDefault();e.clipboardData.setData('text/html',h);e.clipboardData.setData('text/plain',p)};document.addEventListener('copy',go);let ok=false;try{ok=document.execCommand('copy')}catch{}document.removeEventListener('copy',go);toast(ok?'Copied with formatting':'Copy was blocked. Select the citation and press Command C.');return ok}}
+// Copying a source's cite uses up its pincite, opinion and judge, so the next cite starts blank. A blocked copy keeps them.
+async function put(where){const id=sel,had=ct.pin||ct.op||ct.judge;let r;
+  if(!WordLink.ready()){toast('Not connected to Word yet. Close this panel and open it again.');return}
+  main.querySelectorAll('[data-a^=ins]').forEach(b=>b.disabled=true);
+  try{r=await WordLink.insert(last,where)}catch(e){toast(e.plain||'Word didn’t accept that: '+(e.message||e.code||e));return}finally{main.querySelectorAll('[data-a^=ins]').forEach(b=>b.disabled=false)}
+  if(had&&sel===id){ct.pin=ct.op=ct.judge='';for(const k of['pin','op','judge'])if($('#'+k))$('#'+k).value='';drawOut()}
+  toast((where==='note'?'Footnote added':'Inserted')+(had?', pincite cleared':'')+(r.capsMissing?'. Set small caps by hand in this version of Word.':''))}
+async function copyCite(m){const id=sel,at=()=>[ct.pin,ct.op,ct.judge].map(x=>x||'').join('|'),was=at(),o=ct.op||ct.judge,p=ct.pin;if(await copy(m)&&(p||o)&&sel===id&&at()===was){ct.pin=ct.op=ct.judge='';for(const k of['pin','op','judge'])if($('#'+k))$('#'+k).value='';if($('#out'))drawOut();toast('Copied with formatting. '+(p&&o?'Pincite and opinion':p?'Pincite':'Opinion')+' cleared.')}}
+const label=s=>s.type==='case'?s.name:s.type==='statute'?(s.name||[s.title,s.code||'U.S.C.','§ '+s.section].filter(Boolean).join(' ')):s.type==='regulation'?(s.name||[s.title,s.code,s.section].join(' ')):s.type==='constitution'?(s.jur||'U.S.')+' Const. '+s.provision:s.name;
+const opts=(a,v)=>a.map(x=>{const[k,l]=Array.isArray(x)?x:[x,x||'None'];return `<option value="${esc(k)}"${k===(v||'')?' selected':''}>${esc(l)}</option>`}).join('');
+const ul=(c,a)=>a.length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+
+function drawFolders(){$('#folders').innerHTML=kids('folder').map(f=>`<button class="fold" data-f="${esc(f.id)}" aria-current="${f.id===cur}"><span>${esc(f.name||'Untitled')}</span><span>${kids('source',f.id).length}</span></button>`).join('')}
+function draw(){drawFolders();
+  if(!ready){main.innerHTML='<div class="empty"><h2>Opening your binder</h2></div>';return}
+  const f=folder();
+  if(!f){main.innerHTML='<div class="empty"><h2>Start with one assignment</h2><p>Name it in the blue panel. Or bring in the sources you already have in the binder.</p><button class="pri" data-a="sample">Load an example assignment</button></div>';return}
+  main.innerHTML=`<div class="head"><input id="title" aria-label="Assignment name" value="${esc(f.name)}"><button class="lnk" data-a="delf">Delete assignment</button></div>
+  <div class="bar"><div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="${tab==='src'}" data-tab="src">Sources</button></div>
+  <div class="seg" role="group" aria-label="Citation style"><button data-st="law" aria-pressed="${style()==='law'}">Paper footnotes</button><button data-st="court" aria-pressed="${style()==='court'}">Court documents</button></div></div><div id="body"></div>`;
+  tab==='src'?drawSrc():drawFn()}
+function drawSrc(){const L=kids('source',cur);if(!L.some(s=>s.id===sel))sel=L[0]?.id||null;const s=docs[sel];
+  if(!s){$('#body').innerHTML='<div class="empty"><h2>No sources yet</h2><p>Paste a citation you already have, or fill in the parts.</p><button class="pri" data-a="add">Add source</button></div>';return}
+  if(!BB.FORMS[s.type].includes(form))form='full';
+  $('#body').innerHTML=`<div class="split"><div><button class="pri" data-a="add" style="width:100%;margin-bottom:12px">Add source</button><input id="q" type="search" aria-label="Search sources" placeholder="Search sources" style="margin-bottom:10px"><div id="list"></div></div>
+  <section><div class="seg" role="group" aria-label="Citation format" id="forms">${BB.FORMS[s.type].map(k=>`<button data-fm="${k}" aria-pressed="${k===form}">${BB.FN[k]}</button>`).join('')}</div>
+  <div class="out" id="out"></div><div class="row"><button class="pri" data-a="insn">Insert footnote</button><button data-a="insc">Insert at cursor</button><button data-a="copy">Copy citation</button>${atForm(s)?`<button data-a="copyat">Copy citation with “at”</button>`:''}<button data-a="edit">Edit source</button><button class="lnk" data-a="dels">Delete</button></div>
+  <div class="grid" style="margin-top:18px"><label>Pincite<input id="pin" value="${esc(ct.pin)}" placeholder="${s.type==='statute'||s.type==='regulation'?'(b)(1)':s.type==='constitution'?'amend. I':'425'}"></label><label>Signal<select id="sig">${opts(BB.SIG,ct.signal)}</select></label>${s.type==='case'?`<label>Opinion<select id="op">${opOpts(ct.op)}</select></label><label>Judge<input id="judge" value="${esc(ct.judge||'')}" placeholder="Thomas"></label>`:''}${BB.FORMS[s.type].includes('supra')?`<label id="fl">First cited in note<input id="first" inputmode="numeric" value="${esc(ct.first||'')}" placeholder="3"></label>`:''}<label class="wide">Parenthetical<input id="par" value="${esc(ct.paren)}" placeholder="holding that…"></label></div>
+  <div id="info"></div>
+  <label style="margin-top:18px">Assignment<select id="move">${opts(kids('folder').map(f=>[f.id,f.name]),cur)}</select></label></section></div>`;
+  drawList();drawOut()}
+function drawList(){const q=($('#q')?.value||'').toLowerCase();$('#list').innerHTML=kids('source',cur).filter(s=>JSON.stringify(s).toLowerCase().includes(q)).map(s=>`<button class="item" data-s="${esc(s.id)}" aria-current="${s.id===sel}">${esc(label(s)||'Untitled')}<small>${BB.TYPES[s.type]}</small></button>`).join('')||'<p class="mute">No sources match.</p>'}
+const firstNote=id=>{if(/^\d+$/.test((ct.first||'').trim()))return +ct.first;const i=(folder().notes||[]).findIndex(n=>(n.cites||[]).some(c=>c.src===id));return i<0?0:i+1};
+let last='';
+// Short or supra form that stops after "at", ready for a typed pincite
+const atForm=s=>s.type==='case'||s.type==='regulation'&&/fed/i.test(s.code)?'short':/article|book/.test(s.type)?'supra':'';
+const atCite=s=>BB.one(atForm(s),s,{pin:'0',signal:ct.signal},{style:style(),first:firstNote(s.id)}).s.replace(/\s?(\*?)0\.$/,(m,x)=>'\u00a0'+x);
+function drawOut(){const s=docs[sel],r=BB.one(form,s,ct,{style:style(),first:firstNote(s.id)});last=r.s;$('#out').innerHTML=BB.html(r.s);
+  const ab=$('[data-a=copyat]');if(ab)ab.hidden=form!==atForm(s);const fl=$('#fl');if(fl)fl.hidden=form!=='supra';const tx=/^text/.test(form),n=$('[data-a=insn]'),c=$('[data-a=insc]');n.hidden=tx;c.className=tx?'pri':'';
+  const w=[...r.warn];if(form==='id')w.push('Use only when the preceding cite is to this same source. ');if(form==='short')w.push('Use only if this source was cited in the same footnote or the five before it.');
+  if(form==='supra'&&!firstNote(s.id)&&style()==='law')w.push('Enter the note where you first cited this source.');
+  $('#info').innerHTML=ul('warn',w)+(r.log.length?'<p class="mute" style="margin-bottom:0">Changed by rule</p>'+ul('log',r.log):'')}
+function srcMap(){const m={};for(const s of kids('source',cur))m[s.id]=s;return m}
+function drawFn(){const f=folder(),S=kids('source',cur);f.notes??=[];
+  if(!S.length){$('#body').innerHTML='<div class="empty"><h2>Add sources first</h2><p>Footnotes are built from this assignment’s sources.</p><button class="pri" data-a="add">Add source</button></div>';return}
+  $('#body').innerHTML=`<div class="row"><button class="pri" data-a="addn">Add footnote</button><button data-a="copyall"${f.notes.length?'':' disabled'}>Copy all</button></div><p class="mute">Keep these in the same order as your paper. Each cite becomes full, short, id. or supra based on what comes before it.</p><div id="notes">${f.notes.map((n,i)=>`<div class="note" data-n="${i}"><b>${i+1}</b><div><p class="txt" id="nt${i}"></p><div id="nw${i}"></div><details${n.open?' open':''}><summary class="mute" style="cursor:pointer;padding:8px 0">Edit footnote</summary><label>Opening text (optional)<input id="tx${i}" data-k="text" value="${esc(n.text||'')}"></label>${(n.cites||[]).map((c,k)=>`<div class="cite" data-c="${k}"><label>Signal<select id="g${i}-${k}" data-k="signal">${opts(BB.SIG,c.signal)}</select></label><label>Source<select id="s${i}-${k}" data-k="src">${opts(S.map(s=>[s.id,label(s)]),c.src)}</select></label><label>Pincite<input id="p${i}-${k}" data-k="pin" value="${esc(c.pin||'')}"></label><label>Parenthetical<input id="r${i}-${k}" data-k="paren" value="${esc(c.paren||'')}"></label><label>Form<select id="f${i}-${k}" data-k="form">${opts([['','Automatic'],...BB.FORMS[docs[c.src]?.type||'case'].filter(x=>!/^text/.test(x)).map(x=>[x,BB.FN[x]])],c.form)}</select></label><button class="lnk" data-a="delc" aria-label="Remove cite">✕</button>${docs[c.src]?.type==='case'?`<label class="o2">Opinion<select id="o${i}-${k}" data-k="op">${opOpts(c.op)}</select></label><label class="o2">Judge<input id="j${i}-${k}" data-k="judge" value="${esc(c.judge||'')}" placeholder="Thomas"></label>`:''}</div>`).join('')}<button data-a="addc">Add another cite</button></details><div class="row"><button class="lnk" data-a="copyn">Copy</button><button class="lnk" data-a="up"${i?'':' disabled'}>Move up</button><button class="lnk" data-a="down"${i<f.notes.length-1?'':' disabled'}>Move down</button><button class="lnk" data-a="deln">Delete</button></div></div></div>`).join('')}</div>`;
+  for(const d of document.querySelectorAll('#notes details'))d.ontoggle=()=>{f.notes[d.closest('.note').dataset.n].open=d.open};
+  fillFn()}
+let runs=[];
+function fillFn(){runs=BB.notes(folder().notes,srcMap(),style());runs.forEach((r,i)=>{const t=$('#nt'+i);if(!t)return;t.innerHTML=BB.html(r.s)||'<span class="mute">Empty footnote</span>';$('#nw'+i).innerHTML=ul('warn',r.warn)})}
+const saveF=w=>save(folder(),w);
+
+// Source dialog
+function fields(v={}){const t=$('#type').value;$('#fields').innerHTML=F[t].map(([k,l,p,w,o])=>`<label${w?' class="wide"':''}>${l}${o?`<select id="x-${k}">${opts(o,v[k]||o[0])}</select>`:`<input id="x-${k}" value="${esc(v[k]||'')}" placeholder="${esc(p||'')}"${k==='court'?' list="courts"':''}>`}</label>`).join('');preview()}
+const read=()=>{const t=$('#type').value,o={type:t};for(const[k]of F[t])o[k]=$('#x-'+k).value.trim();return o};
+let pasted=null;
+function preview(){const r=BB.one('full',read(),pasted||{},{style:style()});$('#prev').innerHTML=BB.html(r.s)+ul('warn',r.warn.filter(x=>!/pincite/i.test(x)))}
+function openDlg(s){editing=s||null;pasted=null;$('#dh').textContent=s?'Edit source':'Add source';$('#pl').hidden=!!s;$('#paste').value='';$('#pm').textContent='';$('#type').value=s?.type||'case';read0={...(s||{})};fields(read0);$('#dlg').showModal()}
+$('#type').innerHTML=opts(Object.entries(BB.TYPES));$('#courts').innerHTML=BB.COURTS.map(c=>`<option value="${esc(c)}">`).join('');
+$('#type').onchange=()=>fields(read0);let read0={};
+$('#fields').oninput=()=>{read0={...read0,...read()};preview()};
+$('#paste').oninput=e=>{const p=BB.parse(e.target.value);if(!e.target.value.trim()){$('#pm').textContent='';return}if(!p){$('#pm').textContent='Couldn’t split this one up. Choose a type and fill in the parts.';return}
+  pasted={paren:p.paren||'',op:p.op||'',judge:p.judge||''};$('#type').value=p.type;read0={...p};fields(p);$('#pm').textContent='Split into parts. Check each one against the source.'+(p.pin?` Left out the pincite (${p.pin}).`:'')};
+$('#cancel').onclick=()=>$('#dlg').close();
+$('#sf').onsubmit=e=>{e.preventDefault();const v=read();if(!label(v)?.trim()){$('#pm').textContent='Add a name or citation first.';return}
+  const d={...(editing||{id:'s'+uid(),kind:'source',folder:cur,at:Date.now()}),...v};if(!editing){ct={pin:'',signal:'',paren:pasted?.paren||'',op:pasted?.op||'',judge:pasted?.judge||''};form='full'}
+  save(d);sel=d.id;$('#dlg').close();if(!editing)tab='src';draw()};
+
+$('#newf').onsubmit=e=>{e.preventDefault();if(!ready)return;const n=$('#fname').value.trim();if(!n){$('#fname').focus();return}const d={id:'f'+uid(),kind:'folder',name:n,style:'law',notes:[],at:Date.now()};save(d);cur=d.id;sel=null;tab='src';$('#fname').value='';ls.set('bb-cur',cur);draw()};
+$('#folders').onclick=e=>{const b=e.target.closest('[data-f]');if(b){cur=b.dataset.f;sel=null;ct={pin:'',signal:'',paren:''};ls.set('bb-cur',cur);draw()}};
+function sample(){const f='f'+uid(),t=Date.now(),a='s'+uid(),b='s'+uid(),c='s'+uid();
+  [{id:a,type:'case',name:'TransUnion LLC v. Ramirez',volume:'594',reporter:'U.S.',page:'413',year:'2021'},{id:b,type:'article',author:'Charles A. Reich',name:'The New Property',volume:'73',journal:'Yale Law Journal',page:'733',year:'1964'},{id:c,type:'statute',title:'42',code:'U.S.C.',section:'1983'}].forEach((s,i)=>save({...s,kind:'source',folder:f,at:t+i}));
+  save({id:f,kind:'folder',name:'Example assignment',style:'law',at:t,notes:[{cites:[{src:a,pin:'425'}]},{cites:[{src:a,pin:'427'}]},{cites:[{src:b,pin:'737',signal:'See'}]},{cites:[{src:a,pin:'430'}]},{cites:[{src:b,pin:'740'}]},{cites:[{src:c}]}]});cur=f;draw()}
+main.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,f=folder();
+  if(D.tab){tab=D.tab;draw();return}
+  if(D.st){f.style=D.st;saveF();draw();return}
+  if(D.s){sel=D.s;ct={pin:'',signal:'',paren:''};const y=scrollY;const q=$('#q').value;drawSrc();$('#q').value=q;drawList();scrollTo(0,y);if(innerWidth<761)$('#forms').scrollIntoView({block:'start'});return}
+  if(D.fm){form=D.fm;for(const x of $('#forms').children)x.setAttribute('aria-pressed',x===b);drawOut();return}
+  const ne=b.closest('[data-n]'),i=ne?+ne.dataset.n:-1,n=f?.notes?.[i];
+  const undoF=(msg,fn)=>{const id=f.id,was=JSON.parse(JSON.stringify(f.notes));fn();saveF();drawFn();toast(msg,()=>{if(docs[id]){docs[id].notes=was;save(docs[id]);draw()}})};
+  ({sample,add:()=>openDlg(),edit:()=>openDlg(docs[sel]),insn:()=>put('note'),insc:()=>put('cursor'),copy:()=>copyCite(last),copyat:()=>copyCite(atCite(docs[sel])),
+  tofn(){(f.notes??=[]).push({cites:[{src:sel,...ct}]});saveF();toast('Added as footnote '+f.notes.length);drawOut()},
+  dels(){const s=docs[sel],id=f.id,was=JSON.parse(JSON.stringify(f.notes||[]));drop(sel);f.notes=(f.notes||[]).map(n=>({...n,cites:n.cites.filter(c=>c.src!==s.id)})).filter(n=>n.cites.length||n.text);saveF();sel=null;draw();toast('Source deleted, and removed from footnotes',()=>{save(s);if(docs[id]){docs[id].notes=was;save(docs[id])}sel=s.id;draw()})},
+  delf(){const all=[f,...kids('source',f.id)];all.forEach(d=>drop(d.id));cur=kids('folder')[0]?.id||null;draw();toast('Assignment deleted',()=>{all.forEach(d=>save(d));cur=f.id;draw()})},
+  addn(){f.notes.forEach(x=>x.open=false);f.notes.push({open:true,cites:[{src:sel&&docs[sel]?.folder===cur?sel:kids('source',cur)[0].id}]});saveF();drawFn();$('#s'+(f.notes.length-1)+'-0').focus()},
+  addc(){n.open=true;n.cites.push({src:kids('source',cur)[0].id});saveF();drawFn()},
+  delc(){const k=+b.closest('[data-c]').dataset.c;undoF('Cite removed',()=>{n.cites.splice(k,1)})},
+  deln(){undoF('Footnote deleted',()=>{f.notes.splice(i,1)})},
+  up(){f.notes.splice(i-1,0,f.notes.splice(i,1)[0]);saveF();drawFn()},down(){f.notes.splice(i+1,0,f.notes.splice(i,1)[0]);saveF();drawFn()},
+  copyn:()=>copy(runs[i].s),copyall:()=>copy(runs.map(r=>r.n+'. '+r.s))})[D.a]?.()};
+main.oninput=e=>{const t=e.target,f=folder();
+  if(t.id==='title'){f.name=t.value;saveF(600);drawFolders()}
+  else if(t.id==='q')drawList();
+  else if(['pin','sig','par','op','judge','first'].includes(t.id)){ct[{pin:'pin',sig:'signal',par:'paren',op:'op',judge:'judge',first:'first'}[t.id]]=t.value;drawOut()}
+  else if(t.dataset.k){const n=f.notes[t.closest('[data-n]').dataset.n],c=t.closest('[data-c]');(c?n.cites[c.dataset.c]:n)[t.dataset.k]=t.value;if(t.dataset.k==='src'){Object.assign(n.cites[c.dataset.c],{form:'',op:'',judge:''});n.open=true;drawFn()}else fillFn();saveF(600)}};
+main.onchange=e=>{if(e.target.id!=='move'||e.target.value===cur)return;const s=docs[sel],to=e.target.value,f=folder();
+  if((f.notes||[]).some(n=>n.cites.some(c=>c.src===s.id))){const d={...s,id:'s'+uid(),folder:to,at:Date.now()};save(d);e.target.value=cur;toast('Copied there, since footnotes here still use it');drawFolders()}
+  else{s.folder=to;save(s);sel=null;draw();toast('Moved')}};
+
+$('#imp').onclick=()=>{$('#itext').value='';$('#im').textContent='';$('#idlg').showModal()};$('#icancel').onclick=()=>$('#idlg').close();
+// Imported records are rebuilt field by field, so nothing unexpected gets stored
+function readImport(t){let j;try{j=JSON.parse(t)}catch{return null}if(j?.app!=='citation-binder'||!Array.isArray(j.docs))return null;
+  const str=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,4000):'',okId=v=>/^[fs][a-z0-9]{4,40}$/.test(v||'');const out=[];
+  for(const d of j.docs){if(!d||!okId(d.id))continue;const at=+d.at||0;
+    if(d.kind==='folder')out.push({id:d.id,kind:'folder',name:str(d.name),style:d.style==='court'?'court':'law',notes:[],at});
+    else if(d.kind==='source'&&Object.hasOwn(F,d.type)&&okId(d.folder)){const o={id:d.id,kind:'source',folder:d.folder,type:d.type,at};for(const[k]of F[d.type])o[k]=str(d[k]);out.push(o)}}
+  const f=new Set(out.filter(d=>d.kind==='folder').map(d=>d.id));return out.filter(d=>d.kind==='folder'||f.has(d.folder)||docs[d.folder])}
+$('#if').onsubmit=e=>{e.preventDefault();const got=readImport($('#itext').value.trim());if(!got?.length){$('#im').textContent='That isn’t a full copy from the binder. Click Copy sources for Word there, then paste again.';return}
+  got.forEach(d=>save(d));if(!docs[cur])cur=got.find(d=>d.kind==='folder')?.id||null;$('#idlg').close();draw();toast('Brought in '+got.filter(d=>d.kind==='source').length+' sources')};
+function begin(){ready=true;if(!docs[cur])cur=docs[ls.get('bb-cur')]?ls.get('bb-cur'):kids('folder')[0]?.id||null;draw()}
+draw();
+(async()=>{
+  const slow=setTimeout(()=>{if(!ready)say('Still can’t reach your saved assignments. Keep this open; it will load when the connection returns.')},10000);
+  let db=null,id=null;try{const[a,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);db=a;id=await u?.id()}catch{}
+  if(!db||!id){clearTimeout(slow);const all=ls.get('bb-docs')||{};docs=all;
+    store={doc:i=>({set:async v=>{all[i]=v;if(!ls.set('bb-docs',all))throw{message:'this browser is blocking storage.'}},delete:async()=>{delete all[i];ls.set('bb-docs',all)}})};begin();say('Saved in Word on this Mac');return}
+  store=db.collection('data/users/'+id);
+  store.limit(1000).onSnapshot(sn=>{
+    const got={};sn.docs.forEach(d=>{got[d.id]=JSON.parse(JSON.stringify(d.data()))});
+    if(!ready&&sn.metadata?.fromCache&&!sn.docs.length)return;
+    if(!sn.metadata?.fromCache)clearTimeout(slow);
+    for(const k of new Set([...Object.keys(want),...Object.keys(busy).filter(k=>busy[k])])){if(docs[k])got[k]=docs[k];else delete got[k]}
+    const strip=o=>JSON.stringify(Object.keys(o).sort().map(k=>{const s=(v)=>Array.isArray(v)?v.map(s):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().filter(x=>x!=='open').map(x=>[x,s(v[x])])):v;return[k,s(o[k])]}));
+    const same=ready&&strip(got)===strip(docs);if(same)return;docs=got;
+    if(!ready){begin();say('All changes saved')}else if(!main.contains(document.activeElement)||!/INPUT|SELECT/.test(document.activeElement.tagName))draw();else drawFolders();
+  },e=>{clearTimeout(slow);say('Can’t reach your saved assignments ('+e.code+'). Close and reopen this page.')});
+})();
+(async()=>{const d=await window.claude?.use('desktop').catch(()=>null);if(!d)return;
+  if(d.app?.dock){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#002676';x.beginPath();x.roundRect(20,20,216,216,48);x.fill();x.fillStyle='#fdb515';x.font='600 150px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('§',128,126);d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{});return}
+  const b=$('#inst');const offer=s=>{if(s==='available'||s==='installed'&&d.install.open){b.hidden=false;b.textContent=s==='installed'?'Open Mac app':'Install as Mac app';b.onclick=()=>d.install[s==='installed'?'open':'request']().then(r=>{if(r==='installed')offer(r)},()=>toast('Couldn’t start the install'))}else b.hidden=true};
+  try{offer(await d.install?.state())}catch{}})();
+}
+</script>
+<script>if(typeof Office!=='undefined')Office.onReady()</script></body></html>
